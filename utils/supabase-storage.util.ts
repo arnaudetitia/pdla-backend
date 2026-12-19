@@ -83,8 +83,8 @@ export class SupabaseStorageUtil {
           },
           body: JSON.stringify({
             prefix: "",
-            limit: 100,
-            offset: 0,
+            limit,
+            offset,
             sortBy: { column: "name", order: "asc" },
           }),
         },

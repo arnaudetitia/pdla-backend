@@ -62,6 +62,7 @@ export class QuestionController {
     const erreurs: ErreurImportFichier[] = [];
 
     const listeChansons = await SupabaseStorageUtil.getAllMusicInBucket();
+
     for (const [index, record] of records.entries()) {
       if (!record[CsvPdlaColumns.QUESTION]) {
         erreurs.push({
