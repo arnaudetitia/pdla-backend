@@ -63,6 +63,7 @@ export class QuestionController {
     console.log("on a parsé le csv");
     const erreurs: ErreurImportFichier[] = [];
 
+    console.log("on va récupérer la liste des chansons dans le bucket");
     const listeChansons = await SupabaseStorageUtil.getAllMusicInBucket();
 
     console.log("on a récupéré la liste des chansons dans le bucket");
