@@ -70,7 +70,9 @@ export class SupabaseStorageUtil {
     let limit = 100;
     let offset = 0;
     let hasMore = true;
-
+    console.log(
+      `https://${project}.supabase.co/storage/v1/object/list/${encodeURIComponent(bucket)}`,
+    );
     while (hasMore) {
       const response = await fetch(
         `https://${project}.supabase.co/storage/v1/object/list/${encodeURIComponent(bucket)}`,
