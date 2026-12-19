@@ -92,6 +92,8 @@ export class SupabaseStorageUtil {
         },
       );
 
+      console.log("On a fait une requete a supabase ");
+
       if (!response.ok) {
         const errorText = await response.text();
         console.log(errorText);
