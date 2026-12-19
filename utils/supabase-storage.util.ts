@@ -94,6 +94,7 @@ export class SupabaseStorageUtil {
 
       if (!response.ok) {
         const errorText = await response.text();
+        console.log(errorText);
         throw new Error(
           `Erreur Supabase Storage (${response.status}) : ${errorText}`,
         );
