@@ -70,9 +70,7 @@ export class SupabaseStorageUtil {
     let limit = 100;
     let offset = 0;
     let hasMore = true;
-    console.log(
-      `https://${project}.supabase.co/storage/v1/object/list/${encodeURIComponent(bucket)}`,
-    );
+
     while (hasMore) {
       const response = await fetch(
         `https://${project}.supabase.co/storage/v1/object/list/${encodeURIComponent(bucket)}`,
@@ -85,18 +83,15 @@ export class SupabaseStorageUtil {
           },
           body: JSON.stringify({
             prefix: "",
-            limit: 100,
-            offset: 0,
+            limit,
+            offset,
             sortBy: { column: "name", order: "asc" },
           }),
         },
       );
 
-      console.log("On a fait une requete a supabase ");
-
       if (!response.ok) {
         const errorText = await response.text();
-        console.log(errorText);
         throw new Error(
           `Erreur Supabase Storage (${response.status}) : ${errorText}`,
         );

@@ -195,16 +195,13 @@ export class App {
 
     this.app.post("/questions/import", async (req, res) => {
       try {
-        console.log("la route est atteinte");
         const csvContent = req.body.csvFileContent;
         const doImport = req.body.doImport;
         let erreurs: ErreurImportFichier[] = [];
-        console.log("On va detecter les erreurs");
         erreurs = await this.questionController.importQuestions(
           csvContent,
           doImport,
         );
-        console.log("On a detecté les erreurs", erreurs.length);
         if (erreurs.length > 0) {
           res.json({ erreurs, questions: [] });
         } else {

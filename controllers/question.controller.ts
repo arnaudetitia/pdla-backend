@@ -58,17 +58,12 @@ export class QuestionController {
   }
 
   public async importQuestions(csvContent: string, doImport: boolean) {
-    console.log("on va parser le csv");
     const records = await CsvReaderUtil.parseRecords(csvContent);
-    console.log("on a parsé le csv");
     const erreurs: ErreurImportFichier[] = [];
 
-    console.log("on va récupérer la liste des chansons dans le bucket");
     const listeChansons = await SupabaseStorageUtil.getAllMusicInBucket();
 
-    console.log("on a récupéré la liste des chansons dans le bucket");
     for (const [index, record] of records.entries()) {
-      console.log("Ligne n°", index);
       if (!record[CsvPdlaColumns.QUESTION]) {
         erreurs.push({
           ligne: index + 1,
