@@ -195,6 +195,7 @@ export class App {
 
     this.app.post("/questions/import", async (req, res) => {
       try {
+        console.log("la route est atteinte");
         const csvContent = req.body.csvFileContent;
         const doImport = req.body.doImport;
         let erreurs: ErreurImportFichier[] = [];
