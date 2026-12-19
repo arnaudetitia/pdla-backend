@@ -58,7 +58,9 @@ export class QuestionController {
   }
 
   public async importQuestions(csvContent: string, doImport: boolean) {
+    console.log("on va parser le csv");
     const records = await CsvReaderUtil.parseRecords(csvContent);
+    console.log("on a parsé le csv");
     const erreurs: ErreurImportFichier[] = [];
 
     const listeChansons = await SupabaseStorageUtil.getAllMusicInBucket();
